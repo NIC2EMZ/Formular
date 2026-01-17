@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICEMZ Airlines - Reisebuchung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=1600&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #1e40af;
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #64748b;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>✈️ NICEMZ Airlines</h1>
+            <p>Ihre Reise beginnt hier</p>
+        </div>
+
+        <h2>Reisebuchung</h2>
+
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Vollständiger Name *</label>
+                <input type="text" id="name" name="name" required placeholder="z.B. Max Mustermann">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="email">E-Mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="beispiel@email.de">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+49 176 12345678">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="departure">Abflugort *</label>
+                    <input type="text" id="departure" name="departure" required placeholder="Berlin">
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Reiseziel *</label>
+                    <input type="text" id="destination" name="destination" required placeholder="New York">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="departureDate">Abflugdatum *</label>
+                    <input type="date" id="departureDate" name="departureDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="returnDate">Rückflugdatum</label>
+                    <input type="date" id="returnDate" name="returnDate">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="passengers">Anzahl der Passagiere *</label>
+                    <input type="number" id="passengers" name="passengers" min="1" max="10" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="class">Reiseklasse *</label>
+                    <select id="class" name="class" required>
+                        <option value="">Bitte wählen...</option>
+                        <option value="economy">Economy</option>
+                        <option value="premium">Premium Economy</option>
+                        <option value="business">Business Class</option>
+                        <option value="first">First Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Besondere Wünsche</label>
+                <textarea id="message" name="message" placeholder="z.B. Vegetarisches Essen, Mobilitätshilfe..."></textarea>
+            </div>
+
+            <button type="submit" class="btn">Jetzt buchen</button>
+
+            <div class="success-message" id="successMessage">
+                ✅ Vielen Dank! Ihre Buchungsanfrage wurde erfolgreich gesendet. Wir kontaktieren Sie innerhalb von 24 Stunden.
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+        const today = new Date().toISOString().split('T')[0];
+        
+        document.getElementById('departureDate').setAttribute('min', today);
+        document.getElementById('returnDate').setAttribute('min', today);
+
+        document.getElementById('departureDate').addEventListener('change', function() {
+            document.getElementById('returnDate').setAttribute('min', this.value);
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            console.log('Buchungsdaten:', data);
+            
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'block';
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
